@@ -54,4 +54,19 @@ window.addEventListener('load', () => {
 });
 </script>
 
+<script>
+// Top navigation: the theme opens the desktop nav only once, at page load, and only if the window
+// is wider than 640px then. A page loaded narrow and then widened (or a tablet rotated) kept the
+// mobile menu button on a wide screen. Keep it in step with the width at all times instead:
+// links shown above 640px, collapsed behind the menu button at 640px and below (the theme's breakpoint).
+(() => {
+    const nav = document.getElementById('top-nav');
+    if (!nav) return;
+    const wide = window.matchMedia('(min-width: 641px)');
+    const sync = () => wide.matches ? nav.setAttribute('open', '') : nav.removeAttribute('open');
+    sync();
+    wide.addEventListener('change', sync);
+})();
+</script>
+
 {{/*----------------------- end of a11y.html ------------------------*/}}

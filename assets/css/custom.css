@@ -351,13 +351,12 @@ body #useBionRead {
 }
 
 /* Connect page: tall photo on the left, title and links on the right (like the homepage bio) */
-#main-article:has(.connect-layout) {
-    max-width: 68rem;
-}
 #main-article:has(.connect-layout) > header {
     display: none;            /* the title is repeated inside the right-hand column */
 }
 .connect-layout {
+    max-width: 60rem;         /* cap the block itself: a cap on the article would include the
+                                 theme's side padding, which grows on wide screens */
     display: grid;
     grid-template-columns: clamp(15rem, 30vw, 24rem) 1fr;
     gap: 3rem;
