@@ -9,6 +9,9 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # allow the job to push the built site to the gh-pages branch
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
