@@ -37,7 +37,7 @@
                 <script src="https://davidmartuscello.github.io/hugo-brewm.min.js"
                     integrity="sha256-0ZSA1doNxv7ye9/pAWJnuOP08jAqvgDw9OFPem2lyTw=" crossorigin="anonymous"
                     defer></script><!-- css.html -->
-                <link rel="stylesheet" href="https://davidmartuscello.github.io/hugo-brewm.min.css" integrity="sha256-1XeGA/TsD6mdYUTQ&#43;tmqB5pnYwJ5BCF8xmZxKxqfX/c=" crossorigin="anonymous">
+                <link rel="stylesheet" href="https://davidmartuscello.github.io/hugo-brewm.min.css" integrity="sha256-cXJucDcypgL28zjq3mCCWtQsjPPSISk3cKi9xqvvwZY=" crossorigin="anonymous">
 
 
 
@@ -304,6 +304,28 @@
     data-i18n-focusMode="Focus Mode"
     data-i18n-noLocalStorage="LocalStorage is not available in your browser. Settings won&#39;t be saved.">
 </details>
+
+<script>
+window.addEventListener('load', () => {
+    const button = document.getElementById('has-a11y-summary');
+    const lightSwitch = document.getElementById('lightSwitch');
+    if (!button || !lightSwitch) return;
+    const sync = () => {
+        const dark = lightSwitch.checked;
+        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        button.title = dark ? 'Light mode' : 'Dark mode';
+    };
+    button.setAttribute('role', 'button');
+    sync();
+    button.addEventListener('click', (event) => {
+        event.preventDefault();          
+        lightSwitch.click();             
+        localStorage.scheme = lightSwitch.checked ? 'dark' : 'light';
+        localStorage.contrast = document.body.dataset.contrast || 'default';
+        sync();
+    });
+});
+</script>
 
 
     <div id="useBionRead" class="sri"></div>
