@@ -1,18 +1,15 @@
-# opensource.twitter.dev
+# davidmartuscello.github.io
 
-[![status: active](https://opensource.twitter.dev/status/active.svg)](https://opensource.twitter.dev/status/#active)
+Personal website of David Martuscello, video creator: https://davidmartuscello.github.io
 
-This is the Twitter Open Source website at https://opensource.twitter.dev.
+Built with [Hugo](https://gohugo.io/) (use **hugo-extended**, which is needed for the
+SCSS stylesheets), adapted from the twitter/opensource-website template.
 
-This site is built with [hugo], using a custom built-in theme.  Follow the
-standard instructions on the hugo website to [install] and [run] hugo.  Just
-make sure to use hugo-extended, which has added support for Sass/SCSS
-stylesheets.
+Run locally:
 
-There are also some python scripts that run periodically to [update some repo
-data].
+```
+hugo serve
+```
 
-[hugo]: https://gohugo.io/
-[install]: https://gohugo.io/getting-started/installing/
-[run]: https://gohugo.io/getting-started/usage/
-[update some repo data]: ./.github/workflows/update-data.yml
+Pushing to `main` builds the site and deploys it to the `gh-pages` branch via
+`.github/workflows/github-pages.yml`.

@@ -2,11 +2,6 @@ name: github-pages
 
 on:
   workflow_dispatch: {}
-  schedule:
-    # Run Mondays at 3:00 am (15 minutes after Update data)
-    # Ideally, this shouldn't need a schedule at all, but
-    # workflows (like Update data) can't trigger other workflows.
-    - cron: "00 3 * * 1"
   push:
     branches:
       - main
@@ -15,16 +10,21 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           submodules: true
           fetch-depth: 0
 
-      - name: setup hugo
-        uses: peaceiris/actions-hugo@2e89aa66d0093e4cd14751b3028fc1a179452c2e # v2.4.13
-        with:
-          hugo-version: '0.78.0'
-          extended: true
+      # keep these versions in step with the ones used locally
+      - name: setup hugo and dart sass
+        env:
+          HUGO_VERSION: 0.171.2
+          DART_SASS_VERSION: 1.108.2
+        run: |
+          curl -sSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C /usr/local/bin hugo
+          curl -sSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$HOME"
+          echo "$HOME/dart-sass" >> "$GITHUB_PATH"
+          hugo version
 
       - name: build
         run: hugo
@@ -33,7 +33,6 @@ jobs:
         uses: peaceiris/actions-gh-pages@bbdfb200618d235585ad98e965f4aafc39b4c501 # v3.7.3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          user_name: twitter-service
-          user_email: <twitter-service@users.noreply.github.com>
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
           publish_dir: ./public
-          cname: opensource.twitter.dev

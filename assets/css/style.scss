@@ -1,9 +1,9 @@
 // feather core and components
 // these are manually copied from go/feather-source
-@import "feather-core";
-@import "feather-component-button";
+@use "feather-core";
+@use "feather-component-button";
 
 // custom feather overrides
-@import "feather-custom";
+@use "feather-custom";
 
-@import "main";
+@use "main";
