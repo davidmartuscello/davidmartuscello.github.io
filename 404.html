@@ -6,7 +6,7 @@
     <title>404 - Page Not Found</title>
     <meta http-equiv="refresh" content="15;url=https://davidmartuscello.github.io/">
     <!-- css.html -->
-                <link rel="stylesheet" href="https://davidmartuscello.github.io/hugo-brewm.min.0b39c1f5c10126a9d5e69dd40260acb06391cc8dbd505ec7b758e86eca7602cc.css" integrity="sha256-CznB9cEBJqnV5p3UAmCssGORzI29UF7Ht1jobsp2Asw=" crossorigin="anonymous">
+                <link rel="stylesheet" href="https://davidmartuscello.github.io/hugo-brewm.min.b7bc87516fe847141b60e89768b1fce05bf3cc004551937ec9e1346db4643fad.css" integrity="sha256-t7yHUW/oRxQbYOiXaLH84FvzzABFUZN&#43;yeE0bbRkP60=" crossorigin="anonymous">
 
 
 <style>
@@ -200,6 +200,21 @@ window.addEventListener('load', () => {
         sync();
     });
 });
+</script>
+
+<script>
+
+
+
+
+(() => {
+    const nav = document.getElementById('top-nav');
+    if (!nav) return;
+    const wide = window.matchMedia('(min-width: 641px)');
+    const sync = () => wide.matches ? nav.setAttribute('open', '') : nav.removeAttribute('open');
+    sync();
+    wide.addEventListener('change', sync);
+})();
 </script>
 
 
