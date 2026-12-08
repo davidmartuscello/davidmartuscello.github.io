@@ -186,10 +186,8 @@ main.videos #main-article > header {
         font-size: 20px;
     }
 }
-}
 
-
-/* Hide the theme's focus-mode button: a reading aid for long articles,
+/* Hide the theme's focus-mode button (⦿, bottom-left): a reading aid for long articles,
    and its click handler is broken in the theme */
 body #focusMode {
     display: none !important;
@@ -265,4 +263,34 @@ body #focusMode {
 /* Homepage bio photo: the slide crops it to a tall strip, so keep the face and camera in frame */
 .slide__cover img[src$="david-martuscello.jpg"] {
     object-position: 66% 50%;
+}
+
+/* Footer: the theme's "Accessibility" button is now just a small dark/light mode toggle
+   (see layouts/partials/a11y.html). Hide its label and draw a half-filled circle icon. */
+#has-a11y-summary > span,
+#has-a11y-summary > kbd {
+    display: none !important;
+}
+#has-a11y-summary {
+    list-style: none;
+    padding: .6ex 1ex;
+    opacity: .45;
+    transition: opacity 150ms;
+}
+#has-a11y-summary::-webkit-details-marker {
+    display: none;
+}
+#has-a11y-summary:hover,
+#has-a11y-summary:focus-visible {
+    opacity: 1;
+}
+#has-a11y-summary::before {
+    content: '' !important;
+    display: block;
+    width: 1em;
+    height: 1em;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    box-sizing: border-box;
 }
