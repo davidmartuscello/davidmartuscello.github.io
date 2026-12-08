@@ -12,7 +12,10 @@ videos:
     credit: VFX Sample
 ---
 
-## The End of the Jedi
+<!-- Faded poster fixed to the left side of the window (styles: .page-backdrop in assets/css/custom.css) -->
+<div class="page-backdrop" style="background-image: url(/images/end-of-the-jedi-poster.webp)" aria-hidden="true"></div>
+
+<h2 class="fanedit-title"><img src="/images/end-of-the-jedi-title.png" alt="Star Wars: The End of the Jedi" width="1626" height="388"></h2>
 
 <p class="fanedit-description">A feature length fanedit telling a new story using footage from Star Wars Episodes 8 and 9.</p>
 
