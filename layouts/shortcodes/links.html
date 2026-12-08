@@ -1,0 +1,16 @@
+{{- /* Link cards from the page's `links` front matter: name, handle, icon, url. */ -}}
+{{- with .Page.Params.links }}
+<ul class="link-cards">
+    {{- range . }}
+    <li>
+        <a class="link-card link-card--{{ .icon }}" href="{{ .url }}" target="_blank" rel="noopener me">
+            <span class="icon {{ .icon }}" aria-hidden="true"></span>
+            <span class="link-card__text">
+                <span class="link-card__name">{{ .name }}</span>
+                <span class="link-card__handle">{{ .handle }}</span>
+            </span>
+        </a>
+    </li>
+    {{- end }}
+</ul>
+{{- end }}

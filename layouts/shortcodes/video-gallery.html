@@ -1,6 +1,7 @@
 {{- /*
     Videos from the page's `videos` front matter (each has `youtube` or `vimeo`, a `title`
-    used only as the player's accessible label, and an optional `credit` caption).
+    used only as the player's accessible label, an optional `credit` caption and an
+    optional `description` shown below the video, led by an optional bold `episode` name).
     {{< video-gallery >}}                 first video featured large, the rest listed below,
                                           credits below each video in italic capitals
     {{< video-gallery featured=false >}}  all videos listed at the same size
@@ -37,5 +38,6 @@
             {{- if not .above }}
             {{- with .video.credit }}<figcaption class="credit">{{ . }}</figcaption>{{ end }}
             {{- end }}
+            {{- with .video.description }}<p class="video-description">{{ with $.video.episode }}<strong>{{ . }}</strong> – {{ end }}{{ . | markdownify }}</p>{{ end }}
         </figure>
 {{- end }}
