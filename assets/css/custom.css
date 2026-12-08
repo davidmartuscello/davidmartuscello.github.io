@@ -72,8 +72,6 @@ aside + #list-posts .feed-item.project .par {
     margin-bottom: 1ex;
     text-transform: uppercase;
     font-weight: 400;
-    text-decoration: underline;
-    text-underline-offset: .25em;
     letter-spacing: .1em;
     font-size: 1.2em;
 }
@@ -81,22 +79,29 @@ aside + #list-posts .feed-item.project .par {
 /* Fanedits page */
 #content h2 {
     font-weight: 700;
+    margin-bottom: 1.5rem;
 }
 /* same font as the homepage project descriptions */
 #content .fanedit-description {
     font-family: var(--sf), sans-serif;
     font-style: normal;
     font-size: var(--small);
+    margin-bottom: 3rem;
 }
+/* larger, left-aligned videos with more room between them */
 .fanedit-videos .video-list .video-item {
-    max-width: 46rem;
+    max-width: 52rem;
+    margin: 0 0 3.5rem !important;
 }
 .info-box {
-    margin: 1.5rem 0;
+    margin: 3.5rem 0 2rem;
     border: 1px solid var(--g18, #8884);
     border-radius: 1ex;
     background: var(--g18s, #8881);
-    padding: 1rem 1.25rem;
+    padding: 1.25rem 1.5rem;
+}
+#content .info-box p {
+    text-indent: 0 !important;
 }
 .info-box > :first-child {
     margin-top: 0;
@@ -104,8 +109,12 @@ aside + #list-posts .feed-item.project .par {
 .info-box > :last-child {
     margin-bottom: 0;
 }
-.other-fanedits {
-    font-size: var(--small);
+
+/* Spread the top bar (site name + menu) and bottom bar across the full width on every page,
+   as the theme already does on the homepage */
+body > header.pagewidth,
+body > footer.pagewidth {
+    padding: 0 calc(1.5rem + 1ex);
 }
 
 /* Navigation: keep the hover underline on the link for the page you're on */
@@ -132,9 +141,29 @@ main.videos #main-article > header {
     white-space: nowrap;
 }
 
-/* Narrower screens: shrink the site name so it fits beside the four menu links
-   (and isn't cut off by the menu button on phones). The theme draws it as fixed-width SVG text. */
-@media (max-width: 1000px) {
+/* Responsive menu (see the menus section of config.yaml):
+   wide screens show the project pages as plain links; medium screens group them
+   under a "Works" dropdown; phones (640px and below) use the theme's menu button
+   with the plain list inside. */
+@media (min-width: 1001px), (max-width: 640px) {
+    #main-menu li.nav-works {
+        display: none;
+    }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+    #main-menu li.nav-flat {
+        display: none;
+    }
+}
+/* underline "Works" while on one of its pages, like the other current-page links */
+#main-menu li.nav-works summary:has(+ ul a[aria-current="page"]) {
+    --anm: underline 127ms;
+    border-color: var(--ac);
+}
+
+/* Phones: shrink the site name so the menu button doesn't cut it off
+   (the theme draws it as fixed-width SVG text) */
+@media (max-width: 520px) {
     #logo #logotype {
         width: 270px;
     }
@@ -142,7 +171,16 @@ main.videos #main-article > header {
         font-size: 24px;
         letter-spacing: 2.2px;
     }
+}@media (max-width: 420px) {
+    #logo #logotype {
+        width: 225px;
+    }
+    #logo #logotype__text {
+        font-size: 20px;
+        letter-spacing: 1.8px;
+    }
 }
+
 
 /* Hide the theme's focus-mode button: a reading aid for long articles,
    and its click handler is broken in the theme */

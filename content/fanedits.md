@@ -22,19 +22,6 @@ videos:
 
 More information is available in the [*Release Post*](https://originaltrilogy.com/topic/The-End-of-the-Jedi-Ep-8-and-9/id/79480/page/1).
 
-</div>
-
-<div class="info-box">
-
 Please email me at [davidmartuscello@gmail.com](mailto:davidmartuscello@gmail.com) to request a link to download the full film. (You must own a copy of the original films.)
-
-</div>
-
-<div class="info-box other-fanedits">
-
-**Other Fanedits:**
-
-- The Force Awakens - Peregrine’s Cut
-- Peregrine’s Hobbit
 
 </div>

@@ -12,19 +12,51 @@ markup:
       unsafe: true
 
 menus:
+  # The project pages are listed twice: as plain links (class nav-flat) and inside a
+  # "Works" dropdown (class nav-works). custom.css shows one or the other by screen width:
+  #   wider than 1000px  -> plain links:  Music Videos  Podcasts  Fanedits  Connect
+  #   641px to 1000px    -> Works dropdown + Connect
+  #   640px and below    -> the theme's menu button, opening the plain list
+  # When adding a project page, add it in both places.
   main:
     - name: Music Videos
+      identifier: music-videos
       pageRef: /music-videos
       weight: 1
+      params: { class: nav-flat }
     - name: Podcasts
+      identifier: podcasts
       pageRef: /podcasts
       weight: 2
+      params: { class: nav-flat }
     - name: Fanedits
+      identifier: fanedits
       pageRef: /fanedits
       weight: 3
-    - name: Connect
-      pageRef: /connect
+      params: { class: nav-flat }
+    - name: Works
+      identifier: works
       weight: 4
+      params: { class: nav-works }
+    - name: Music Videos
+      identifier: works-music-videos
+      pageRef: /music-videos
+      parent: works
+      weight: 1
+    - name: Podcasts
+      identifier: works-podcasts
+      pageRef: /podcasts
+      parent: works
+      weight: 2
+    - name: Fanedits
+      identifier: works-fanedits
+      pageRef: /fanedits
+      parent: works
+      weight: 3
+    - name: Connect
+      identifier: connect
+      pageRef: /connect
+      weight: 5
 
 params:
   title: David Martuscello
