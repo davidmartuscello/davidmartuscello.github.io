@@ -1,0 +1,9 @@
+{{- /* Responsive 16:9 video embed. Context: dict with "youtube" or "vimeo" (video id) and "title". */ -}}
+{{- $src := "" }}
+{{- with .youtube }}{{ $src = printf "https://www.youtube-nocookie.com/embed/%s" . }}{{ end }}
+{{- with .vimeo }}{{ $src = printf "https://player.vimeo.com/video/%v?dnt=1" . }}{{ end }}
+<div class="video-embed">
+    <iframe src="{{ $src }}" title="{{ .title }}"
+        loading="lazy" frameborder="0" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"></iframe>
+</div>

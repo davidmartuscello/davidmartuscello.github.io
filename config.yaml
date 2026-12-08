@@ -1,24 +1,64 @@
 baseURL: https://davidmartuscello.github.io/
 locale: en-us
 title: David Martuscello
+theme: brewm
 
-# disable taxonomy pages
-taxonomies: []
-disableKinds: [taxonomy, term, RSS, sitemap]
+disableKinds: [taxonomy, term]
+enableRobotsTXT: true
 
 markup:
   goldmark:
     renderer:
       unsafe: true
 
-menu:
+menus:
   main:
-  # individual pages are added to menu in their front matter
-  - identifier: home
-    name: Home
-    url: /
-    weight: 1
+    - name: Music Videos
+      pageRef: /music-videos
+      weight: 1
+    - name: Podcasts
+      pageRef: /podcasts
+      weight: 2
+    - name: Fanedits
+      pageRef: /fanedits
+      weight: 3
+    - name: Connect
+      pageRef: /connect
+      weight: 4
 
-# allow the raw .html content files used for the home and contact pages
-security:
-  allowContent: ['.*']
+params:
+  title: David Martuscello
+  description: David Martuscello – Video Creator
+  copyright: "© 2026 David Martuscello"
+  author:
+    name: David Martuscello
+    email: davidmartuscello@gmail.com
+
+  # Keep pages uncluttered: no breadcrumbs, share buttons, related posts or history
+  ZenMode: true
+  unifiedFooter: true
+  coffeeStat: false
+  comments:
+    disabled: true
+  search:
+    enable: false
+
+  logo:
+    logoType: true
+
+  home:
+    disableSlide: false     # bio slide in the left panel
+    disableListing: true    # no category/series strip
+
+  feed:
+    flowlines: false
+
+  posts:
+    share: false
+    colophon: false
+    related: false
+    disableHistory: true
+
+  typeface:
+    roman: crimson
+    sans: inter

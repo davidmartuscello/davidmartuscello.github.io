@@ -1,0 +1,151 @@
+/* Site-specific additions on top of the brewm theme (loaded last by the theme) */
+
+/* Responsive 16:9 YouTube embed that fills its column */
+.video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 1ex;
+    overflow: hidden;
+}
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Homepage featured projects: one full-width video per project */
+body > main#home #list-posts {
+    max-width: none;
+    padding-right: 2rem;
+}
+#home .feed-item.project {
+    display: block;
+    width: 100%;
+}
+#home #list-posts > div[role="feed"] {
+    width: 100%;
+}
+#home .feed-item.project .project-category {
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: var(--small);
+    font-weight: 500;
+}
+/* Show the full description: undo the theme's fade-out and height limit on post previews */
+#home .feed-item.project .par,
+aside + #list-posts .feed-item.project .par {
+    margin: 1rem 0 0;
+    max-height: none;
+    opacity: 1;
+    -webkit-mask-image: none;
+            mask-image: none;
+    clip-path: none;
+}
+
+/* Video pages (music videos, podcasts, fanedits) */
+.video-gallery figure {
+    margin: 0;
+}
+.video-gallery .credit {
+    margin-top: 1ex;
+    text-align: center;
+    text-transform: uppercase;
+    font-style: italic;
+    letter-spacing: .1em;
+    font-size: var(--small);
+}
+.video-item--featured {
+    margin-bottom: 3rem !important;
+}
+.video-list .video-item {
+    max-width: 36rem;
+    margin: 0 auto 2.5rem !important;
+}
+
+/* Video labels shown above the player (labels=above), e.g. TRAILER / VFX SAMPLE */
+.video-gallery .label {
+    margin-bottom: 1ex;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    letter-spacing: .1em;
+    font-size: 1.2em;
+}
+
+/* Fanedits page */
+#content h2 {
+    font-weight: 700;
+}
+/* same font as the homepage project descriptions */
+#content .fanedit-description {
+    font-family: var(--sf), sans-serif;
+    font-style: normal;
+    font-size: var(--small);
+}
+.fanedit-videos .video-list .video-item {
+    max-width: 46rem;
+}
+.info-box {
+    margin: 1.5rem 0;
+    border: 1px solid var(--g18, #8884);
+    border-radius: 1ex;
+    background: var(--g18s, #8881);
+    padding: 1rem 1.25rem;
+}
+.info-box > :first-child {
+    margin-top: 0;
+}
+.info-box > :last-child {
+    margin-bottom: 0;
+}
+.other-fanedits {
+    font-size: var(--small);
+}
+
+/* Navigation: keep the hover underline on the link for the page you're on */
+#main-menu a[aria-current="page"] {
+    --anm: underline 127ms;
+    border-color: var(--ac);
+}
+#main-menu a {
+    white-space: nowrap;
+}
+
+/* The nav shows where you are, so hide the theme's breadcrumb above page titles */
+main > header.pagewidth {
+    display: none;
+}
+
+/* Video pages: hide the page title visually (kept for screen readers) */
+main.videos #main-article > header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Narrower screens: shrink the site name so it fits beside the four menu links
+   (and isn't cut off by the menu button on phones). The theme draws it as fixed-width SVG text. */
+@media (max-width: 1000px) {
+    #logo #logotype {
+        width: 270px;
+    }
+    #logo #logotype__text {
+        font-size: 24px;
+        letter-spacing: 2.2px;
+    }
+}
+
+/* Hide the theme's focus-mode button: a reading aid for long articles,
+   and its click handler is broken in the theme */
+body #focusMode {
+    display: none !important;
+}

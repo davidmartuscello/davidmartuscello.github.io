@@ -1,0 +1,41 @@
+{{- /*
+    Videos from the page's `videos` front matter (each has `youtube` or `vimeo`, a `title`
+    used only as the player's accessible label, and an optional `credit` caption).
+    {{< video-gallery >}}                 first video featured large, the rest listed below,
+                                          credits below each video in italic capitals
+    {{< video-gallery featured=false >}}  all videos listed at the same size
+    {{< video-gallery labels=above >}}    show each credit as a bold label above its video
+    {{< video-gallery class="wide" >}}    extra class(es) on the gallery, for page-specific styling
+*/ -}}
+{{- $f := .Get "featured" }}
+{{- $featured := not (or (eq $f false) (eq $f "false")) }}
+{{- $above := eq (.Get "labels") "above" }}
+{{- $class := .Get "class" }}
+{{- with .Page.Params.videos }}
+<div class="video-gallery{{ with $class }} {{ . }}{{ end }}{{ if $above }} labels-above{{ end }}">
+    {{- $rest := . }}
+    {{- if $featured }}
+        {{- with index . 0 }}
+        {{ template "video-item" (dict "video" . "above" $above "class" "video-item video-item--featured") }}
+        {{- end }}
+        {{- $rest = after 1 . }}
+    {{- end }}
+    <div class="video-list">
+        {{- range $rest }}
+        {{ template "video-item" (dict "video" . "above" $above "class" "video-item") }}
+        {{- end }}
+    </div>
+</div>
+{{- end }}
+
+{{- define "video-item" }}
+        <figure class="{{ .class }}">
+            {{- if .above }}
+            {{- with .video.credit }}<figcaption class="label">{{ . }}</figcaption>{{ end }}
+            {{- end }}
+            {{ partial "video-embed.html" .video }}
+            {{- if not .above }}
+            {{- with .video.credit }}<figcaption class="credit">{{ . }}</figcaption>{{ end }}
+            {{- end }}
+        </figure>
+{{- end }}
