@@ -1,9 +1,9 @@
 ---
-# Footer block shown at the bottom of every page.
+# Footer block shown at the bottom of every page: a single centred link to the Connect page.
+# (No title here: the link itself is the heading-styled "Connect".)
 type: footer
-title: Connect
 params:
   headless: true
 ---
 
-Shoot me an email at [davidmartuscello@gmail.com](mailto:davidmartuscello@gmail.com)!
+<a class="footer-connect section-title" href="/connect/">Connect</a>

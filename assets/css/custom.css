@@ -187,9 +187,10 @@ main.videos #main-article > header {
     }
 }
 
-/* Hide the theme's focus-mode button (⦿, bottom-left): a reading aid for long articles,
-   and its click handler is broken in the theme */
-body #focusMode {
+/* Hide the theme's reading aids: the focus-mode button (⦿, bottom-left; its click handler
+   is broken in the theme) and the BIONREAD button (bottom centre) */
+body #focusMode,
+body #useBionRead {
     display: none !important;
 }
 
@@ -327,4 +328,68 @@ body #focusMode {
     display: block;
     width: min(100%, 40rem);
     height: auto;
+}
+
+/* Footer: just a centred "Connect" link (content/footer.md) above the copyright line */
+#main-footer-primary {
+    text-align: center;
+    width: 100%;
+}
+#main-footer a.footer-connect {
+    display: inline-block !important;   /* .section-title makes it a full-width flex row */
+    width: auto;
+    text-decoration: none;
+    background-image: none;
+    color: inherit;
+}
+#main-footer a.footer-connect::after {
+    display: none;
+}
+#main-footer a.footer-connect:hover,
+#main-footer a.footer-connect:focus-visible {
+    color: var(--ac);
+}
+
+/* Connect page: tall photo on the left, title and links on the right (like the homepage bio) */
+#main-article:has(.connect-layout) {
+    max-width: 68rem;
+}
+#main-article:has(.connect-layout) > header {
+    display: none;            /* the title is repeated inside the right-hand column */
+}
+.connect-layout {
+    display: grid;
+    grid-template-columns: clamp(15rem, 30vw, 24rem) 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 1.5rem;
+}
+#content .connect-photo {
+    display: block;
+    width: 100%;
+    height: min(calc(100vh - var(--vhead, 4.2rem) - 6rem), 44rem);
+    min-height: 26rem;
+    object-fit: cover;
+    object-position: 55% 35%;
+    border-radius: 6px;
+    margin: 0;
+}
+#content .connect-title {
+    margin-top: 0;
+}
+.connect-body {
+    min-width: 0;             /* let the column shrink on phones instead of overflowing */
+    overflow-wrap: anywhere;  /* long email address wraps */
+}
+@media (max-width: 760px) {
+    .connect-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    #content .connect-photo {
+        display: none;            /* no room beside the text: drop the photo on narrow screens */
+    }
+    #content ul.link-cards {
+        grid-template-columns: 1fr;
+    }
 }

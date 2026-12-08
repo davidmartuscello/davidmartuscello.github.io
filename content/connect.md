@@ -24,8 +24,19 @@ links:
     url: https://www.linkedin.com/in/davidmartuscello/
 ---
 
+<!-- Two columns like the homepage: tall photo on the left, title and links on the right
+     (styles: .connect-layout in assets/css/custom.css; the page's own title header is hidden) -->
+<div class="connect-layout">
+<img class="connect-photo" src="/images/david-connect.jpg" alt="David Martuscello smiling with a coffee on a Brooklyn stoop" width="1111" height="2000">
+<div class="connect-body">
+
+<h1 class="connect-title">Connect</h1>
+
 #### Shoot me an email at [davidmartuscello@gmail.com](mailto:davidmartuscello@gmail.com)!
 
 ## Links
 
 {{< links >}}
+
+</div>
+</div>
