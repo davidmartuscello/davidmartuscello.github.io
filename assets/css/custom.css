@@ -161,24 +161,31 @@ main.videos #main-article > header {
     border-color: var(--ac);
 }
 
-/* Phones: shrink the site name so the menu button doesn't cut it off
-   (the theme draws it as fixed-width SVG text) */
+/* Logo: the theme draws "DAVID MARTUSCELLO" as SVG text inside a box whose width its script
+   measures once, at page load. If the logo's size changes afterwards (phone rotated, window
+   resized across a breakpoint, accessibility font size changed) the box keeps the old width and
+   the text is cut off ("DAVID MART"). Size the box from the text's own font size instead
+   (the text is ~10.75em wide), so it always fits, and smaller on narrow screens. */
+#logo #logotype {
+    font-size: calc(27pt * var(--fontScale, 1));
+    letter-spacing: 0.2ex;
+    width: 11em !important;
+    overflow: visible;
+    flex-shrink: 0;
+}
+#logo #logotype__text {
+    font-size: 1em;
+}
 @media (max-width: 520px) {
     #logo #logotype {
-        width: 270px;
-    }
-    #logo #logotype__text {
         font-size: 24px;
-        letter-spacing: 2.2px;
     }
-}@media (max-width: 420px) {
+}
+@media (max-width: 420px) {
     #logo #logotype {
-        width: 225px;
-    }
-    #logo #logotype__text {
         font-size: 20px;
-        letter-spacing: 1.8px;
     }
+}
 }
 
 
@@ -253,4 +260,9 @@ body #focusMode {
     font-size: var(--small);
     text-indent: 0 !important;
     margin: .75rem 0 0;
+}
+
+/* Homepage bio photo: the slide crops it to a tall strip, so keep the face and camera in frame */
+.slide__cover img[src$="david-martuscello.jpg"] {
+    object-position: 66% 50%;
 }

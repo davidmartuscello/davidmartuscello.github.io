@@ -1,19 +1,18 @@
 ---
 # Bio shown in the left-hand slide panel on the homepage.
-# PLACEHOLDER TEXT: to be refined.
 type: slide
 title: About Me
-cover: https://img.youtube.com/vi/nopnODaNC28/maxresdefault.jpg
-coverAlt: Still from Finding A Way, a bike journey from Innsbruck to Italy
+cover: /images/david-martuscello.jpg
+coverAlt: David Martuscello taking a photo with a Fujifilm camera in the mountains
 weight: 1
 params:
   headless: true
 ---
 
-Hi, I'm David Martuscello, a video creator who directs, shoots and edits documentaries, music videos and podcasts.
+Hi, I’m David, a video creator in Brooklyn, NY, and I would love to work with you. I just released a documentary film, *Finding A Way* – A Bike Trip from Innsbruck to Italy.
 
-*Placeholder bio: a few sentences about your background, how you got into filmmaking, and the kind of stories you like to tell.*
+I love transforming vision into reality, collaborating with creatives, working through tough challenges and creating high quality experiences.
 
-*Placeholder: who you've worked with, where you're based, and what you're working on next.*
+I think the power of video is to provide a shared set of eyes to see through, and as we see together we connect with each other.
 
-[Get in touch](/connect/)
+[Let’s Connect](/connect/)
